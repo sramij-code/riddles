@@ -12,7 +12,7 @@ function render(){
  const term=$('#search').value.trim().toLowerCase()
  $('#grid').innerHTML=puzzles.map((p,i)=>{
  if(savedOnly&&!bookmarks.has(p.id)||type!=='All'&&(type==='Quizzes')!==!!p.choices||$('#level').selectedIndex&&$('#level').value!==p.level||![p.title,p.question,...p.tags,kind(p)].join(' ').toLowerCase().includes(term))return ''
- return `<section class="card"><div class="top"><span class="icon" style="background:${colors[i%5]}">${['☀','Aa','◷','⚿','⚑','✎','◇','✦','◴'][i%9]}</span>${kind(p)} · ${p.level}
+ return `<section class="card"><div class="top"><span class="icon" style="background:${colors[i%5]}">${['☀','Aa','◷','#','★','Ab','◇','✦','◷'][i%9]}</span>${kind(p)} · ${p.level}
  <button class="save" data-save="${i}" aria-label="Save ${escapeHTML(p.title).replaceAll('"','&quot;')}" aria-pressed="${bookmarks.has(p.id)}"><svg width="19" height="23" viewBox="0 0 20 24"><path d="M3 2H17V21L10 16L3 21Z" stroke="currentColor" stroke-width="2" fill="${bookmarks.has(p.id)?'#ad80ff':'none'}"/></svg></button></div>
  <h3><button data-open="${i}">${escapeHTML(p.title)}</button></h3><p>${escapeHTML(p.question)}</p><div class="tags">${p.tags.map(t=>'<button>'+escapeHTML(t)+'</button>').join('')}<b>↗</b></div></section>`
  }).join('')||'<p>No matching puzzles. '+(savedOnly?'Use the bookmark on a puzzle to save it.':'Try another search or filter.')+'</p>'
