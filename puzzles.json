@@ -1,0 +1,150 @@
+[
+  {
+    "title": "The silent witness",
+    "question": "I follow you all day, copy every move you make, and disappear when the lights go out. What am I?",
+    "answer": "shadow|my shadow|your shadow",
+    "hint": "Look down on a sunny day.",
+    "why": "Your body blocks the light and casts a shadow.",
+    "tags": [
+      "Light",
+      "What am I?"
+    ],
+    "level": "Easy",
+    "id": "p1",
+    "issue": 1
+  },
+  {
+    "title": "The missing letter",
+    "question": "I appear once in a minute, twice in a moment, and never in a thousand years. What am I?",
+    "answer": "m|letter m",
+    "hint": "Read the words, ignore the clock.",
+    "why": "Minute has one M and moment has two.",
+    "tags": [
+      "Wordplay",
+      "Letters"
+    ],
+    "level": "Easy",
+    "id": "p2",
+    "issue": 2
+  },
+  {
+    "title": "The lily pond",
+    "question": "A patch of lilies doubles in size each day. It covers the pond on day 48. When was it half covered?",
+    "answer": "Day 47",
+    "choices": [
+      "Day 12",
+      "Day 24",
+      "Day 46",
+      "Day 47"
+    ],
+    "hint": "Count backwards.",
+    "why": "The last doubling takes the lilies from half to full.",
+    "tags": [
+      "Math",
+      "Logic"
+    ],
+    "level": "Medium",
+    "id": "p3",
+    "issue": 3
+  },
+  {
+    "title": "The locked box",
+    "question": "My three-digit code has digits that sum to 14. The first is twice the last. The middle is two more than the last. What’s the code?",
+    "answer": "653",
+    "hint": "Call the last digit x.",
+    "why": "2x + (x + 2) + x = 14, so x = 3. The digits are 6, 5 and 3.",
+    "tags": [
+      "Logic",
+      "Numbers"
+    ],
+    "level": "Hard",
+    "id": "p4",
+    "issue": 4
+  },
+  {
+    "title": "A race to remember",
+    "question": "You pass the runner in second place. What place are you in now?",
+    "answer": "Second",
+    "choices": [
+      "First",
+      "Second",
+      "Third"
+    ],
+    "hint": "Whose place did you take?",
+    "why": "The leader is still ahead of you.",
+    "tags": [
+      "Logic",
+      "Sports"
+    ],
+    "level": "Easy",
+    "id": "p5",
+    "issue": 5
+  },
+  {
+    "title": "The shrinking word",
+    "question": "Which five-letter word becomes shorter when you add two letters?",
+    "answer": "short",
+    "hint": "Try adding ER.",
+    "why": "SHORT plus ER spells SHORTER.",
+    "tags": [
+      "Wordplay"
+    ],
+    "level": "Easy",
+    "id": "p6",
+    "issue": 6
+  },
+  {
+    "title": "The painted cube",
+    "question": "A wooden cube is painted on every face and cut into 27 equal cubes. How many little cubes have exactly two painted faces?",
+    "answer": "12",
+    "choices": [
+      "6",
+      "8",
+      "12",
+      "18"
+    ],
+    "hint": "Skip the corners.",
+    "why": "There is one such cube in the middle of each of the 12 edges.",
+    "tags": [
+      "Geometry",
+      "Math"
+    ],
+    "level": "Hard",
+    "id": "p7",
+    "issue": 7
+  },
+  {
+    "title": "The empty room",
+    "question": "I can fill a room without taking up any space. A single match can bring me to life. What am I?",
+    "answer": "light|firelight",
+    "hint": "Think about what lets you see.",
+    "why": "The match illuminates the room.",
+    "tags": [
+      "Light",
+      "What am I?"
+    ],
+    "level": "Easy",
+    "id": "p8",
+    "issue": 8
+  },
+  {
+    "title": "Two slow clocks",
+    "question": "One clock loses two minutes every hour. Another gains three. If they start together at noon, how far apart are they after six hours?",
+    "answer": "30 minutes",
+    "choices": [
+      "6 minutes",
+      "12 minutes",
+      "18 minutes",
+      "30 minutes"
+    ],
+    "hint": "They drift in opposite directions.",
+    "why": "The gap grows by five minutes per hour for six hours.",
+    "tags": [
+      "Math",
+      "Time"
+    ],
+    "level": "Medium",
+    "id": "p9",
+    "issue": 9
+  }
+]

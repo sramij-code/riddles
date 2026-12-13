@@ -1,0 +1,48 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Puzzle studio — Think Twice</title><link rel="stylesheet" href="style.css">
+<style>body{max-width:620px;padding:32px 0}input,textarea,select{display:block;width:100%;margin:6px 0 16px;border-radius:12px}textarea{height:100px}#output{height:200px}</style>
+<a href="./">← Think Twice</a><h1>Puzzle studio</h1>
+<p>Anyone can draft a puzzle. Publishing requires write access to the GitHub repository. Keep this tab open until you finish.</p>
+<form>
+<label>Title<input required name="title"></label>
+<label>Question<textarea required name="question"></textarea></label>
+<label>Difficulty<select name="level"><option>Easy</option><option>Medium</option><option>Hard</option></select></label>
+<label>Tags, separated by commas<input required name="tags"></label>
+<label>Answer (separate accepted alternatives with |)<input required name="answer"></label>
+<label>Quiz options, one per line. Leave empty for a riddle.<textarea name="choices"></textarea></label>
+<label>Hint<input required name="hint"></label>
+<label>Explanation<textarea required name="why"></textarea></label>
+<p>1. <a id="thread" target="_blank" rel="noopener">Create the discussion on GitHub ↗</a> and enter the new issue number below.</p>
+<label>Issue number<input type="number" min="1" required name="issue"></label>
+<button class="dark">2. Prepare updated puzzle list</button></form>
+<div hidden><p>3. Copy the full list below. In the <a target="_blank" rel="noopener" href="https://github.com/sramij-code/riddles/edit/main/puzzles.json">GitHub editor ↗</a>, replace all of puzzles.json and commit to main. Pages will redeploy automatically.</p>
+<textarea readonly id="output"></textarea><button id="copy">Copy list</button></div>
+<script>
+const form=document.querySelector('form'),thread=document.querySelector('#thread'),output=document.querySelector('#output')
+form.oninput=()=>{
+ thread.href='https://github.com/sramij-code/riddles/issues/new?'+new URLSearchParams({title:form.elements.title.value,body:form.question.value+'\n\nShare comments and proposed solutions here.'})
+ output.parentElement.hidden=true
+}
+form.oninput()
+form.onsubmit=async e=>{
+ e.preventDefault()
+ const p=Object.fromEntries(new FormData(form))
+ for(const k in p)if(!(p[k]=p[k].trim())&&k!=='choices')return alert('Fill in '+k)
+ p.tags=p.tags.split(',').map(s=>s.trim()).filter(Boolean)
+ if(!p.tags.length||p.answer.split('|').some(s=>!s.trim()))return alert('Check tags and answer.')
+ if(p.choices){
+ p.choices=p.choices.split('\n').map(s=>s.trim()).filter(Boolean)
+ if(new Set(p.choices).size<2||!p.choices.includes(p.answer))return alert('Include at least two different options and match the answer exactly to one option.')
+ }else delete p.choices
+ p.issue=Number(p.issue)
+ p.id='p'+p.issue
+ try{
+ const data=await fetch('https://raw.githubusercontent.com/sramij-code/riddles/main/puzzles.json?'+Date.now()).then(r=>r.json())
+ if(data.some(x=>x.issue===p.issue))return alert('That discussion is already used.')
+ output.value=JSON.stringify([p,...data],null,2)
+ output.parentElement.hidden=false
+ output.select()
+ }catch{alert('Could not load the latest list. Try again.')}
+}
+document.querySelector('#copy').onclick=async e=>{output.select();await navigator.clipboard.writeText(output.value);e.target.textContent='Copied'}
+</script></html>
